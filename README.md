@@ -173,7 +173,9 @@ A ready-made landing page lives at [`docs/index.html`](docs/index.html) — open
 
 ### Getting Started
 
-**Prerequisites:** [Node.js](https://nodejs.org/) 18+ and npm.
+**Prerequisites:** [Node.js](https://nodejs.org/) 22.12+ and npm — the same steps work on **Windows and macOS** (and Linux).
+
+`npm install` runs `scripts/setup-dev.mjs` afterwards, which makes sure the Electron binary for your OS/CPU is fully installed and rebuilds the native modules (node-pty, ssh2) against Electron. After switching machines, OS or Node version, run `npm run setup` to re-check (or delete `node_modules` and `npm install` again). Line endings are normalised to LF by `.gitattributes`, so Windows and macOS checkouts stay identical regardless of `core.autocrlf`.
 
 ```bash
 # Clone the repo
@@ -385,7 +387,9 @@ Released under the [MIT License](LICENSE). © 2026 jiayizhen / MrToken & Nebulae
 
 ### 快速开始
 
-**环境要求:** [Node.js](https://nodejs.org/) 18+ 及 npm。
+**环境要求:** [Node.js](https://nodejs.org/) 22.12+ 及 npm —— **Windows 和 macOS**(以及 Linux)步骤完全相同。
+
+`npm install` 结束后会自动运行 `scripts/setup-dev.mjs`:确认当前系统 / CPU 对应的 Electron 本体已完整安装,并按 Electron 重新编译原生模块(node-pty、ssh2)。换电脑、换系统或换 Node 版本后,执行 `npm run setup` 重新检查即可(或删掉 `node_modules` 重新 `npm install`)。换行符由 `.gitattributes` 统一为 LF,Windows 与 macOS 检出的文件完全一致,不受 `core.autocrlf` 影响。
 
 ```bash
 # 克隆仓库
