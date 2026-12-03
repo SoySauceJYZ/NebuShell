@@ -1,3 +1,22 @@
+# Windows 与 macOS 混合开发:仓库里统一 LF,不受各自 core.autocrlf 设置影响,
+# 避免 Windows 检出成 CRLF 后 prettier / eslint 报错、git diff 整文件变动。
+* text=auto eol=lf
+
+# Windows 脚本保持 CRLF。
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制文件不做换行转换。
+*.png binary
+*.ico binary
+*.icns binary
+*.jpg binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+
 # Shipped to Linux as-is: keep LF whatever core.autocrlf says.
 packaging/web/* text eol=lf
 docker/** text eol=lf
