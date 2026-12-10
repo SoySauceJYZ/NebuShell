@@ -1,6 +1,6 @@
 {
   "name": "NebuShell",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "NebuShell - a Termius-style SSH client with a built-in AI ops agent",
   "main": "./out/main/index.js",
   "author": "example.com",
