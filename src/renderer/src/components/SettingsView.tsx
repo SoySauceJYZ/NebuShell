@@ -19,6 +19,7 @@ import { useVaultStore } from '../store/useVaultStore'
 import { useUpdateStore } from '../store/useUpdateStore'
 import { formatBytes } from '../lib/agentTransfer'
 import { McpSettingsCard } from './McpSettingsCard'
+import { ShortcutSettingsCard } from './ShortcutSettingsCard'
 import { IS_WEB } from '../lib/env'
 
 function clamp(n: number): number {
@@ -57,6 +58,11 @@ export function SettingsView(): React.ReactElement {
     // 进到设置页就算看过更新提示了,侧边栏的红点可以消掉。
     markSeen()
   }, [markSeen])
+
+  const flashSaved = (): void => {
+    setSaved(true)
+    window.setTimeout(() => setSaved(false), 1500)
+  }
 
   const toggleAutoCheck = (next: boolean): void => {
     setAutoCheckUpdate(next)
@@ -207,6 +213,8 @@ export function SettingsView(): React.ReactElement {
           </div>
         </div>
       </div>
+
+      <ShortcutSettingsCard onSaved={flashSaved} />
 
       <div className="card max-w-xl p-4">
         <div className="flex items-start gap-3">
