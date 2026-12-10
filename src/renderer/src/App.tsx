@@ -5,9 +5,11 @@ import { TabBar } from './components/TabBar'
 import { SplitLayout } from './components/SplitLayout'
 import { useSessionStore, type Tab } from './store/useSessionStore'
 import { useUpdateStore } from './store/useUpdateStore'
+import { useTabShortcuts } from './lib/useTabShortcuts'
 
 function Shell(): React.ReactElement {
   const adoptTab = useSessionStore((s) => s.adoptTab)
+  useTabShortcuts()
 
   // Prevent a stray file drop outside a drop zone from navigating the whole app
   // to a file:// URL (which would blow away the renderer).

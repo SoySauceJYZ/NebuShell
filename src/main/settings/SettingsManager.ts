@@ -3,9 +3,11 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { join, dirname } from 'path'
 import {
   DEFAULT_APP_SETTINGS,
+  DEFAULT_SHORTCUTS,
   MIN_TRANSFER_CONCURRENCY,
   MAX_TRANSFER_CONCURRENCY,
-  type AppSettings
+  type AppSettings,
+  type ShortcutSettings
 } from '../../shared/types'
 
 /**
@@ -53,7 +55,8 @@ export class SettingsManager {
       agentProxyMode:
         raw.agentProxyMode === 'off' || raw.agentProxyMode === 'ask' || raw.agentProxyMode === 'auto'
           ? raw.agentProxyMode
-          : DEFAULT_APP_SETTINGS.agentProxyMode
+          : DEFAULT_APP_SETTINGS.agentProxyMode,
+      shortcuts: sanitizeShortcuts(raw.shortcuts)
     }
   }
 
@@ -71,6 +74,21 @@ export class SettingsManager {
   private persist(): void {
     mkdirSync(dirname(this.filePath), { recursive: true })
     writeFileSync(this.filePath, JSON.stringify(this.data, null, 2))
+  }
+}
+
+/** 逐个字段校验:缺失或类型不对就用默认值(空串表示用户主动关掉,原样保留)。 */
+function sanitizeShortcuts(raw: unknown): ShortcutSettings {
+  const src = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
+  const pick = (key: keyof ShortcutSettings): string => {
+    const v = src[key]
+    return typeof v === 'string' && v.length <= 40 ? v : DEFAULT_SHORTCUTS[key]
+  }
+  return {
+    goHosts: pick('goHosts'),
+    jumpModifier: pick('jumpModifier'),
+    nextTab: pick('nextTab'),
+    prevTab: pick('prevTab')
   }
 }
 

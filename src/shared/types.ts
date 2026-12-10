@@ -361,6 +361,30 @@ export interface AppSettings {
   mcpToken: string
   /** 智能体遇到外网连接问题时使用代理的策略。 */
   agentProxyMode: AgentProxyMode
+  /** 标签页切换快捷键。 */
+  shortcuts: ShortcutSettings
+}
+
+/**
+ * 标签页切换快捷键。组合键写成 `Ctrl+Shift+Tab` / `Alt+\`` 这样的字符串
+ * (修饰键顺序固定为 Ctrl、Alt、Shift、Cmd),空串表示不启用。
+ */
+export interface ShortcutSettings {
+  /** 切到 Hosts 主页。 */
+  goHosts: string
+  /** 「修饰键 + 数字 1–9」跳到第 N 个页签(Hosts 不计入)的修饰键部分,如 `Alt`。 */
+  jumpModifier: string
+  /** 下一个页签(循环)。 */
+  nextTab: string
+  /** 上一个页签(循环)。 */
+  prevTab: string
+}
+
+export const DEFAULT_SHORTCUTS: ShortcutSettings = {
+  goHosts: 'Alt+`',
+  jumpModifier: 'Alt',
+  nextTab: 'Ctrl+Tab',
+  prevTab: 'Ctrl+Shift+Tab'
 }
 
 /** MCP 服务运行状态(设置页展示用)。 */
@@ -384,7 +408,8 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   mcpEnabled: false,
   mcpPort: DEFAULT_MCP_PORT,
   mcpToken: '',
-  agentProxyMode: 'ask'
+  agentProxyMode: 'ask',
+  shortcuts: DEFAULT_SHORTCUTS
 }
 
 // ---- 更新检查 (Update check) -------------------------------------------------
