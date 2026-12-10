@@ -2,13 +2,15 @@ appId: com.nebuwork.nebushell
 productName: NebuShell
 directories:
   buildResources: build
+# 白名单:只打包运行时需要的文件。生产依赖的 node_modules 由 electron-builder 自动加入。
+# 以前用黑名单,仓库根目录下的本地产物(dist-win7/、dist-web/、out/web/、.web-data/、
+# .claude/ 等)会被整个打进 app.asar。
 files:
-  - '!**/.vscode/*'
-  - '!src/*'
-  - '!electron.vite.config.{js,ts,mjs,cjs}'
-  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
-  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
-  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - out/main/**
+  - out/preload/**
+  - out/renderer/**
+  - resources/**
+  - package.json
 asarUnpack:
   - resources/**
   # 远程桌面输入注入用的 nut.js 原生模块(.node 二进制不能打进 asar)。
